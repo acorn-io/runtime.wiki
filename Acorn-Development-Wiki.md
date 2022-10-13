@@ -18,6 +18,9 @@ Acorn can be broken down into the following high-level components or areas:
 - Acornfile and the language that supports it
 - buildkit and internal regsitry
 
+Acorn's integration into Kubernetes as an api-server and controller is powered by this custom framework:
+- https://github.com/acorn-io/baaah
+
 It integrates with the following systems/services that are external to the main acorn project
 - acorn-dns
 - Let's Encrypt
@@ -96,3 +99,16 @@ Keep your issues up to
 Rancher Desktop works really well. It comes with a ingress, storage class, and load balancer built-in. If you are using it with the 'dockerd (moby)', you don't even need to push your `acorn:dev` image, just building and tagging it is enough.
 
 That said, you should get comfortable with all the major local k8s distributions: Docker Desktop, minikube, Rancher Desktop, and more distantly kind and k3d. You may have to make or test changes specific to those distributions.
+
+### Working with baaah
+Need to test or change something in baaah? You can use [go workspaces](https://go.dev/doc/tutorial/workspaces) to make this easy.
+
+If you have `acorn` and `baaah` as siblings of each other in your director structure, you can leverage your local `baaah` in `acorn` by putting this `go.work` file in your `acorn` directory (not it's parent, which might seem more logical):
+```
+go 1.18
+
+use (
+	.
+	../baaah
+)
+```
