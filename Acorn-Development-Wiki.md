@@ -1,0 +1,98 @@
+This wiki's purpose is to document the information need to develop or contribute to the acorn project itself.
+If you are an acorn user looking for documentation on USING acorn, you are in the wrong place. Go here: https://docs.acorn.io
+
+This wiki assumes working knowledge of Kubernetes and familiarity with the functionality of acorn.
+
+## Getting Started
+
+To work on Acorn you're going to need the following:
+- A local Kubernetes cluster like Docker Desktop or Rancher Desktop
+- The Go SDK installed on your workstation
+- A Go IDE - @ibuildthecloud and @cjellick use GoLand, but take your pick
+
+## High level architecture
+Acorn can be broken down into the following high-level components or areas:
+- cli
+- api-server
+- controller
+- Acornfile and the language that supports it
+- buildkit and internal regsitry
+
+It integrates with the following systems/services that are external to the main acorn project
+- acorn-dns
+- Let's Encrypt
+- Registries such as Docker Hub or GitHub Container Registry
+
+## Building
+To build a new acorn, run: `make build`.
+But you usually will need to get that new binary into the acorn image so that you can run it. The following set of commands will build acorn, an image containing it, and launch acorn using that image. You can adapt to your own needs:
+```
+make build
+docker build -t cjellick/acorn:dev .
+docker push cjellick/acorn:dev
+acorn install --image cjellick/acorn:dev
+```
+
+## Running components locally
+To speed development, you can run components locally from your IDE. This let's you quickly relaunch after making changes and even set debug breakpoints. Here's a quick breakdown on how to do that:
+
+### Controller
+First, launch acorn with the controller scaled to zero:
+```
+acorn install --image cjellick/acorn:dev --controller-replicas=0
+```
+The image is still specified there in case the changes also affects the api-server, which is still running in-cluster.
+
+Then, just create a debug/run configuration that launches the controller. The locally running controller will know how to talk to your cluster's K8s api-server based on your kubeconfig.
+
+Here's what the debug config can look like:
+<img width="1031" alt="Screen Shot 2022-10-13 at 9 52 46 AM" src="https://user-images.githubusercontent.com/2473240/195657933-fc726653-45f2-4d11-adfe-63736ad93bad.png">
+
+
+### Api-server
+It is possible to run the api-server locally in the same way, but it is a little more complicated. Once the api-server is running locally, you need a custom kubeconfig pointing at it so that the acorn cli will talk to it rather than attempting to talk your cluster's actual endpoint.
+
+TODO: Document how to run the api-server locally. I don't know it off-hand.
+
+### Other components/commands
+There's nothing stopping you from running other commands out of an IDE too. For example, you can debug the `install` command in just the same way you debug the controller 
+
+## Testing
+There are two primary types of tests in acorn: integration and integration.
+
+Integration tests have their own top-level package: https://github.com/acorn-io/acorn/tree/main/integration and require a running instance of acorn. They will read and write to the K8s api.
+
+Unit tests are interspersed throughout the codebase. The largest collection of them is in this package: https://github.com/acorn-io/acorn/tree/main/pkg/controller/appdefinition. Note the testdata directory in that package. Our unit tests often use a custom framework that tests our handlers. The framework is based on supplying input k8s objects and asserting the objects outputted by the handler.
+
+## Pull Request CI (and how to prep for it)
+We use GitHub actions for our CI. You can see the actions here: https://github.com/acorn-io/acorn/tree/main/.github/workflows
+
+The important things you need to worry about are covered in [CONTRIBUTING.md](https://github.com/acorn-io/acorn/blob/main/CONTRIBUTING.md).
+
+## Making an API change
+If you are adding or changing a field to acorn, you have a long row to hoe. If it is user-facing, it will need exposed in Acornfile, potentially support overriding in the CLI, added to the API types, "business logic" added to the controller to handle it, and of course tests.
+
+[This PR](https://github.com/acorn-io/acorn/pull/632) added "labels and annotation" support to Acorn. It comprehensively hits all the above areas. Though, it is a bit overly complex because it adds labels and annotations to multiple levels. Nevertheless, it is a good example of all the areas you need to touch if you're adding a field.
+
+## Issue tracking & releases
+All of our planning is driven from GitHub issues, projects, and milestones.
+
+This is our project board: https://github.com/orgs/acorn-io/projects/1
+
+The numbered milestones, like v0.4.0, map to upcoming releases. There are a few other milestones with special meaning:
+- v.Next - Issues in this milestone have been tentatively slated for the release after the one we are currently working on. Often, this will be more of a "wish list" of things we want to get done and won't necessarily reflect our resource constraints.
+- Backlog - The milestone is used for triaging features, enhancements, bugs, and other issues into different priorities. Issues generally go from having no milestone to being in this milestone, unless they are high priority and get dropped directly into a release milestone.
+
+Some guiding principles on issue management:
+- Issue state is THE source of truth for conveying what you're working on. Keep it up-to-date. It is how we track and plan releases
+- You can add an issue to a milestone yourself (assuming you have permissions), but if you do, bring it up in standup at explain why you're adding it
+- Pull requests DON'T get added to milestones, just issues do
+- When you open a PR, reference the issue it is addressing
+Keep your issues up to
+- The columns in our project board should hopefully be self-explanatory. Move your issues along the board as you work on them to ensure they reflect reality
+
+## Pro-Tips
+### On choosing a local Kubernetes cluster
+Rancher Desktop works really well. It comes with a ingress, storage class, and load balancer built-in. If you are using it with the 'dockerd (moby)', you don't even need to push your `acorn:dev` image, just building and tagging it is enough.
+
+That said, you should get comfortable with all the major local k8s distributions: Docker Desktop, minikube, Rancher Desktop, and more distantly kind and k3d. You may have to make or test changes specific to those distributions.
