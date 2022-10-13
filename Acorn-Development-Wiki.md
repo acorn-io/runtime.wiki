@@ -61,6 +61,9 @@ TODO: Document how to run the api-server locally. I don't know it off-hand.
 There's nothing stopping you from running other commands out of an IDE too. For example, you can debug the `install` command in just the same way you debug the controller 
 
 ## Testing
+
+>**NOTE:** You **must** make an effort to write tests for your changes. It might not always be practical, but the project is only maintainable if we put effort into writing tests as we develop.
+
 There are two primary types of tests in acorn: integration and integration.
 
 Integration tests have their own top-level package: https://github.com/acorn-io/acorn/tree/main/integration and require a running instance of acorn. They will read and write to the K8s api.
