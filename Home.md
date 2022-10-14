@@ -1,3 +1,5 @@
+## Welcome to Acorn's Developer Wiki!
+
 This wiki's purpose is to document the information need to develop or contribute to the acorn project itself.
 If you are an acorn user looking for documentation on USING acorn, you are in the wrong place. Go here: https://docs.acorn.io
 
