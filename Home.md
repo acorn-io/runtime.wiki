@@ -66,11 +66,18 @@ There's nothing stopping you from running other commands out of an IDE too. For 
 
 >**NOTE:** You **must** make an effort to write tests for your changes. It might not always be practical, but the project is only maintainable if we put effort into writing tests as we develop.
 
-There are two primary types of tests in acorn: integration and integration.
+There are two primary types of tests in acorn: Unit and Integration.
 
-Integration tests have their own top-level package: https://github.com/acorn-io/acorn/tree/main/integration and require a running instance of acorn. They will read and write to the K8s api.
+Integration tests have their own top-level [package](https://github.com/acorn-io/acorn/tree/main/integration) and require a running instance of acorn. They will read and write to the K8s api.
 
-Unit tests are interspersed throughout the codebase. The largest collection of them is in this package: https://github.com/acorn-io/acorn/tree/main/pkg/controller/appdefinition. Note the testdata directory in that package. Our unit tests often use a custom framework that tests our handlers. The framework is based on supplying input k8s objects and asserting the objects outputted by the handler.
+Unit tests are interspersed throughout the codebase. The largest collection of them is in this [package](https://github.com/acorn-io/acorn/tree/main/pkg/controller/appdefinition) . Note the testdata directory in that package. Our unit tests often use a custom framework that tests our handlers. The framework is based on supplying input k8s objects and asserting the objects outputted by the handler.
+
+## Generating a New Unit Test
+
+Within the [template directory](https://github.com/acorn-io/acorn/tree/main/pkg/controller/appdefinition/testdata/template) there is a default template structure for a unit test. 
+* input.yaml (input k8s object that utilizes handler under test)
+* existing.yaml (existing k8s objects that are necessary for tests such as secrets/app data)
+* expected.yaml.d (directory containing expected k8s objects yaml files that are outputted from handler under test)
 
 ## Pull Request CI (and how to prep for it)
 We use GitHub actions for our CI. You can see the actions here: https://github.com/acorn-io/acorn/tree/main/.github/workflows
