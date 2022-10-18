@@ -55,9 +55,36 @@ Here's what the debug config can look like:
 
 
 ### Api-server
-It is possible to run the api-server locally in the same way, but it is a little more complicated. Once the api-server is running locally, you need a custom kubeconfig pointing at it so that the acorn cli will talk to it rather than attempting to talk your cluster's actual endpoint.
+If you want to run the api-server locally, the command is `api-server`. This will launch the the server on port 7443.
 
-TODO: Document how to run the api-server locally. I don't know it off-hand.
+To get your `acorn` cli to hit the locally running server, you need to have a modified kubeconfig that points at the locally running server. You need to change the port to 7443 and tell the client to ignore certs. You make these modifications in the "cluseter" object. For Rancher Desktop, tt should look like this:
+```
+apiVersion: v1
+clusters:
+- cluster:
+    server: https://127.0.0.1:7443
+    insecure-skip-tls-verify: true
+  name: rancher-desktop
+contexts:
+- context:
+    cluster: rancher-desktop
+    user: rancher-desktop
+  name: rancher-desktop
+current-context: rancher-desktop
+kind: Config
+preferences: {}
+users:
+- name: rancher-desktop
+  user:
+    client-certificate-data: ...
+```
+You should copy your ~/.kube/config file, delete unnecessary and extraneous entries related to other clusters, and make the above modifications. Note that this new kubeconfig will **only** be good for acorn requests. You cannot make general kubectl commands against it. So, you shouldn't set this as your primary kubeconfig, just set it in your current terminal session, via:
+```
+export KUBECONFIG=./config
+acorn ps
+```
+
+When you run the api-server like this, you don't really need to scale the api-server running in-cluster to zero via `--api-server-replicas 0`. Both can be running at the same time. Indeed, it is sometimes useful to be able to run the same command against both and see the difference.
 
 ### Other components/commands
 There's nothing stopping you from running other commands out of an IDE too. For example, you can debug the `install` command in just the same way you debug the controller 
