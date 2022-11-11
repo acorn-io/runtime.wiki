@@ -48,16 +48,44 @@ acorn install --image cjellick/acorn:dev --controller-replicas=0
 ```
 The image is still specified there in case the changes also affects the api-server, which is still running in-cluster.
 
-Then, just create a debug/run configuration that launches the controller. The locally running controller will know how to talk to your cluster's K8s api-server based on your kubeconfig.
+Then, just create a debug/run configuration for your development environment that launches the controller. The locally running controller will know how to talk to your cluster's K8s api-server based on your kubeconfig. Integrating with your development environment's debugger will vary but there are two main ones that the Acorn maintainers use at this moment.
 
-Here's what the debug config can look like:
+#### Goland
+Here's what the debug config can look like.
+
 <img width="1031" alt="Screen Shot 2022-10-13 at 9 52 46 AM" src="https://user-images.githubusercontent.com/2473240/195657933-fc726653-45f2-4d11-adfe-63736ad93bad.png">
 
+#### Visual Studio Code
+Here's a good starting point for a `.vscode/launch.json` that will get you integrated with the debugger. 
+
+```json
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "Run Controller",
+            "type": "go",
+            "request": "launch",
+            "mode": "auto",
+            "program": "${workspaceRoot}",
+            "args": ["controller"], 
+        },
+        {
+            "name": "Run Acornfile",
+            "type": "go",
+            "request": "launch",
+            "mode": "auto",
+            "program": "${workspaceRoot}",
+            "args": ["run", "."], 
+        }
+    ]
+}
+```
 
 ### Api-server
 If you want to run the api-server locally, the command is `api-server`. This will launch the the server on port 7443.
 
-To get your `acorn` cli to hit the locally running server, you need to have a modified kubeconfig that points at the locally running server. You need to change the port to 7443 and tell the client to ignore certs. You make these modifications in the "cluseter" object. For Rancher Desktop, tt should look like this:
+To get your `acorn` cli to hit the locally running server, you need to have a modified kubeconfig that points at the locally running server. You need to change the port to 7443 and tell the client to ignore certs. You make these modifications in the "cluster" object. For Rancher Desktop, it should look like this:
 ```
 apiVersion: v1
 clusters:
