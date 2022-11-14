@@ -179,3 +179,9 @@ use (
 	../baaah
 )
 ```
+
+### Helpful k8s debug commands
+One-liner to tail acorn api-server logs
+```
+kubectl get -n acorn-system pods | grep api | cut -d' ' -f1 | xargs kubectl logs -n acorn-system -f
+```
