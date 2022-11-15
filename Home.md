@@ -172,7 +172,7 @@ Need to test or change something in baaah? You can use [go workspaces](https://g
 
 If you have `acorn` and `baaah` as siblings of each other in your director structure, you can leverage your local `baaah` in `acorn` by putting this `go.work` file in your `acorn` directory (not it's parent, which might seem more logical):
 ```
-go 1.18
+go 1.19
 
 use (
 	.
