@@ -55,6 +55,9 @@ Here's what the debug config can look like.
 
 <img width="1031" alt="Screen Shot 2022-10-13 at 9 52 46 AM" src="https://user-images.githubusercontent.com/2473240/195657933-fc726653-45f2-4d11-adfe-63736ad93bad.png">
 
+Import Settings
+![image](https://user-images.githubusercontent.com/115576434/206877985-2ce82f89-5b01-4eff-b71b-64b8a5af8661.png)
+
 #### Visual Studio Code
 Here's a good starting point for a `.vscode/launch.json` that will get you integrated with the debugger. 
 
