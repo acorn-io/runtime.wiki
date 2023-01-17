@@ -117,6 +117,39 @@ acorn ps
 
 When you run the api-server like this, you don't really need to scale the api-server running in-cluster to zero via `--api-server-replicas 0`. Both can be running at the same time. Indeed, it is sometimes useful to be able to run the same command against both and see the difference.
 
+### Running api server locally within the same kubeconfig
+
+You can also run acorn custom api-server locally, while having kubectl be able to see custom resource and k8s resource. To do so, follow the steps:
+1. Delete your existing acorn-api service in acorn-system. This removes the reference to point k8s api server to acorn api service running in the pod.
+2. Create a new Headless service and endpoint that points to your localhost:7443(where your local acorn api-server is running). In rancher-desktop, you can point it to IP 192.168.5.2 as this is qemu gateway IP that points to your localhost. For other container runtime you will just have to modify that accordingly.
+
+```
+apiVersion: v1
+kind: Service
+metadata:
+  name: acorn-api
+  namespace: acorn-system
+spec:
+  ports:
+    - protocol: TCP
+      port: 7443
+      targetPort: 7443
+---
+apiVersion: v1
+kind: Endpoints
+metadata:
+  name: acorn-api
+  namespace: acorn-system
+subsets:
+- addresses:
+  - ip: 192.168.5.2
+  ports:
+  - name: ""
+    port: 7443
+    protocol: TCP
+```
+
+
 ### Other components/commands
 There's nothing stopping you from running other commands out of an IDE too. For example, you can debug the `install` command in just the same way you debug the controller 
 
