@@ -28,6 +28,8 @@ It integrates with the following systems/services that are external to the main 
 - Let's Encrypt
 - Registries such as Docker Hub or GitHub Container Registry
 
+A deeper-dive of the architecture decisions is available [here](https://github.com/acorn-io/acorn/wiki/Deeper-Architecture-Description).
+
 ## Building
 To build a new acorn, run: `make build`.
 But you usually will need to get that new binary into the acorn image so that you can run it. The following set of commands will build acorn, an image containing it, and launch acorn using that image. You can adapt to your own needs:
