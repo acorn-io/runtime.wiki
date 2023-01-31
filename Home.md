@@ -55,7 +55,7 @@ Then, just create a debug/run configuration for your development environment tha
 #### Goland
 Here's what the debug config can look like.
 
-<img width="1031" alt="Screen Shot 2022-10-13 at 9 52 46 AM" src="https://user-images.githubusercontent.com/2473240/195657933-fc726653-45f2-4d11-adfe-63736ad93bad.png">
+<img width="1017" alt="Screenshot 2023-01-31 at 11 26 18" src="https://user-images.githubusercontent.com/3682717/215820444-ca909068-41fe-4941-8f03-253d5cfae8e4.png">
 
 Import Settings (Preferences > Editor > Code Style > Go > Import)
 ![image](https://user-images.githubusercontent.com/115576434/206877985-2ce82f89-5b01-4eff-b71b-64b8a5af8661.png)
@@ -73,7 +73,7 @@ Here's a good starting point for a `.vscode/launch.json` that will get you integ
             "request": "launch",
             "mode": "auto",
             "program": "${workspaceRoot}",
-            "args": ["controller"], 
+            "args": ["controller", "--dev-mode"], 
         },
         {
             "name": "Run Acornfile",
