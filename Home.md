@@ -224,10 +224,11 @@ use (
 ```
 
 ### Renovate PR's
-Renovate helps us keep Acorn's dependencies up-to-date. It does this by automatically opening PR's that do the work necessary for the updates. Looking at one of these PR's to merge? Make sure you're considering the following
+Renovate helps us keep Acorn's dependencies up-to-date. It does this by automatically opening PR's that do the work necessary for the updates. Looking at one of these PR's to merge? Make sure you're considering the following:
 - Most of the PR's that are opened can be merged if CI is green. 
 - For Kubernetes dependencies patch updates to Kubernetes are fine to go in with a green CI; However minor and (infrequently) major releases will require a deep-dive into the patch notes.
-- We should only merge a renovate PR if it is early enough in the release to do QA
+- We should only merge a renovate PR if it is early enough in the release to do QA.
+- Pay special consideration for changes that renovate proposes to the Dockerfile, they can be dangerous.
 
 ### Helpful k8s debug commands
 One-liner to tail acorn api-server logs
