@@ -52,10 +52,12 @@ The image is still specified there in case the changes also affects the api-serv
 
 Then, just create a debug/run configuration for your development environment that launches the controller. The locally running controller will know how to talk to your cluster's K8s api-server based on your kubeconfig. Integrating with your development environment's debugger will vary but there are two main ones that the Acorn maintainers use at this moment.
 
+You will also want to ensure that the `BAAAH_DEV_MODE` environment variable is set to something (like "true"). This ensures that certain configuration is set for debugging and breakpoints.
+
 #### Goland
 Here's what the debug config can look like.
 
-<img width="1017" alt="Screenshot 2023-01-31 at 11 26 18" src="https://user-images.githubusercontent.com/3682717/215820444-ca909068-41fe-4941-8f03-253d5cfae8e4.png">
+![Screenshot 2023-02-01 at 13 58 24](https://user-images.githubusercontent.com/3682717/216190580-735384ab-618f-4292-89ee-f9165cffea07.png)
 
 Import Settings (Preferences > Editor > Code Style > Go > Import)
 ![image](https://user-images.githubusercontent.com/115576434/206877985-2ce82f89-5b01-4eff-b71b-64b8a5af8661.png)
@@ -73,7 +75,10 @@ Here's a good starting point for a `.vscode/launch.json` that will get you integ
             "request": "launch",
             "mode": "auto",
             "program": "${workspaceRoot}",
-            "args": ["controller", "--dev-mode"], 
+            "args": ["controller"],
+            "env": {
+                "BAAAH_DEV_MODE": "true",
+            }
         },
         {
             "name": "Run Acornfile",
