@@ -231,9 +231,13 @@ Renovate helps us keep Acorn's dependencies up-to-date. It does this by automati
 - Pay special consideration for changes that renovate proposes to the Dockerfile, they can be dangerous.
 
 ### Helpful k8s debug commands
-One-liner to tail acorn api-server logs
+One-liners to tail acorn controller and api-server logs
 ```
-kubectl get -n acorn-system pods | grep api | cut -d' ' -f1 | xargs kubectl logs -n acorn-system -f
+# controller
+kubectl logs -l app=acorn-controller -n acorn-system -f
+
+# api-server
+kubectl logs -l app=acorn-api -n acorn-system -f
 ```
 
 ### Locally deploying a dev version of acorn
