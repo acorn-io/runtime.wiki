@@ -235,3 +235,19 @@ One-liner to tail acorn api-server logs
 ```
 kubectl get -n acorn-system pods | grep api | cut -d' ' -f1 | xargs kubectl logs -n acorn-system -f
 ```
+
+### Locally deploying a dev version of acorn
+When installing acorn, if your image tag starts with a v, the pull policy will be set to `ifNotPresent`. Otherwise it will be set to `Always`.
+
+This is helpful to know for local dev because if you are using docker desktop (or rancher desktop with the docker backend), you can just build the image locally rather than having to push it to a registry and have k8s pull it. So, a local dev workflow might look like:
+```
+make build
+docker build -t acorn:vdev .
+acorn install --image acorn:vdev
+
+# Make some changes to the code base, run the above commands to rebuild, and then delete the controller pod to have it relaunched with the newer image:
+kubectl delete -l app=acorn-controller -n acorn-system pods
+
+# Or the api-server, which uses the same image:
+kubectl delete -l app=acorn-api -n acorn-system pods 
+```
